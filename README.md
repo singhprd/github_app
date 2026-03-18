@@ -5,7 +5,7 @@ application up and running.
 
 ## GitHub OAuth Setup
 
-This application uses Devise with GitHub OAuth for authentication.
+This application uses Devise with GitHub OAuth for authentication and the GitHub API to fetch user pull requests.
 
 ### Configuration Steps:
 
@@ -24,9 +24,31 @@ This application uses Devise with GitHub OAuth for authentication.
      GITHUB_CLIENT_SECRET=your_client_secret
      ```
 
-3. **Usage:**
-   - Sign in with GitHub: `/users/auth/github`
-   - The callback will be handled at: `/users/auth/github/callback`
+3. **Run Database Migrations:**
+   ```bash
+   rails db:migrate
+   ```
+
+4. **Start the Application:**
+   ```bash
+   rails server
+   ```
+
+5. **Usage:**
+   - Visit the root path `/` to see the dashboard
+   - Click "Sign in with GitHub" to authenticate
+   - After signing in, your pull requests will be displayed automatically
+   - The application requests these GitHub scopes:
+     - `user:email` - to access your email
+     - `read:user` - to read user profile data
+     - `repo` - to access your repositories and pull requests
+
+### Features:
+
+- **GitHub Authentication:** Secure OAuth-based sign-in
+- **Pull Requests Dashboard:** View all your GitHub pull requests across all repositories
+- **Real-time Data:** Fetches current data from GitHub API on each page load
+- **Pull Request Details:** Shows title, state, repository, labels, and timestamps
 
 Things you may want to cover:
 

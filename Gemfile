@@ -25,6 +25,9 @@ gem "devise"
 gem "omniauth-github"
 gem "omniauth-rails_csrf_protection"
 
+# GitHub API
+gem "octokit"
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 

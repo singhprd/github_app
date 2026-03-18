@@ -9,6 +9,13 @@ class User < ApplicationRecord
     where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
       user.email = auth.info.email
       user.password = Devise.friendly_token[0, 20]
+      user.access_token = auth.credentials.token
+    end.tap do |user|
+      user.update(access_token: auth.credentials.token) if user.access_token != auth.credentials.token
     end
+  end
+
+  def github_client
+    @github_client ||= Octokit::Client.new(access_token: access_token)
   end
 end
