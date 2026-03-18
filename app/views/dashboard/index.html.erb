@@ -1,0 +1,24 @@
+<%= javascript_include_tag "chartkick" %>
+<%= javascript_include_tag "Chart.bundle" %>
+
+<h1>Dashboard#index</h1>
+<p>Find me in app/views/dashboard/index.html.erb</p>
+
+<%=
+  data = {
+    a: 1234
+  }
+  @visits_by_day = data
+  @visits_by_country = data
+  @avg_duration = data
+%>
+
+<h1>Analytics Dashboard</h1>
+<div class="charts">
+  <h3>Visits Over Time</h3>
+  <%= line_chart @visits_by_day, library: { title: { text: "Visits by Day" } } %>
+  <h3>Visits by Country</h3>
+  <%= pie_chart @visits_by_country %>
+  <h3>Average Duration by Country (seconds)</h3>
+  <%= column_chart @avg_duration %>
+</div>
